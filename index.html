@@ -1727,13 +1727,30 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     choix: 'Cliquer sur la lettre de la bonne réponse, ou la taper.'
   };
   var revs = {};
-  function idTheme(t) { return 'r-' + hachage(t.titre); }
-  function trouverTheme(ch, id) {
+  function idTheme(t) { return t.id || 'r-' + hachage(t.titre); }
+  function trouverTheme(c, ch, id) {
     for (var i = 0; i < ch.revisions.length; i++) if (idTheme(ch.revisions[i]) === id) return ch.revisions[i];
+    var p = themesPrerequis(c, ch);
+    for (i = 0; i < p.length; i++) if (p[i].theme && idTheme(p[i].theme) === id) return p[i].theme;
     return null;
   }
+  /* Prérequis d'un chapitre : pour chaque thème de _prerequis.txt, un exercice sur deux (1, 3, 5… 29), soit 15 sur 30, en gardant la progression */
+  function themesPrerequis(c, ch) {
+    if (!ch.prerequis || !ch.prerequis.length) return [];
+    if (ch._prereq) return ch._prereq;
+    return (ch._prereq = ch.prerequis.map(function (titre) {
+      var r = trouverThemeParTitre(titre);
+      if (!r) return { titre: titre, theme: null };
+      var t = { titre: r.t.titre, id: 'p-' + hachage(r.t.titre), prerequis: true, exercices: r.t.exercices.filter(function (x, k) { return k % 2 === 0; }) };
+      aliasRev[c.dossier + '~' + ch.id + '~' + t.id] = r.c.dossier + '~' + r.ch.id + '~' + idTheme(r.t);
+      return { titre: titre, theme: t };
+    }));
+  }
   function idExo(x) { return hachage(x.enonce + '|' + x.reponse); }
-  function memoRev(cle) { return lire('rev:' + cle) || {}; }
+  /* Un thème de prérequis partage la progression du thème de Révisions dont il reprend les exercices */
+  var aliasRev = {};
+  function cleRev(cle) { return aliasRev[cle] || cle; }
+  function memoRev(cle) { return lire('rev:' + cleRev(cle)) || {}; }
   function bilanRev(cle, t) {
     var m = memoRev(cle), b = { ok: 0, ko: 0, vide: 0 };
     t.exercices.forEach(function (x) { var s = m[idExo(x)]; if (s && s.s === 'ok') b.ok++; else if (s) b.ko++; else b.vide++; });
@@ -1822,7 +1839,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var x = t.exercices[e.i], s = m[idExo(x)], resolu = e.verdict && e.verdict.etat === 'juste';
 
     var tt = filAriane([['Accueil', ''], [c.nom, c.dossier], [ch.titre, cleChap], [t.titre]]) +
-      '<span class="surtitre">' + (ch.domaine ? 'Révisions' : 'Compétence') + ' · ' + pluriel(n, 'exercice') + '</span><h1>' + esc(t.titre) + '</h1>';
+      '<span class="surtitre">' + (t.prerequis ? 'À maîtriser avant de commencer' : ch.domaine ? 'Révisions' : 'Compétence') + ' · ' + pluriel(n, 'exercice') + '</span><h1>' + esc(t.titre) + '</h1>';
 
     var grille = t.exercices.map(function (y, k) {
       var st = m[idExo(y)], cls = st ? (st.s === 'ok' ? ' ok' : ' ko') : '';
@@ -1905,12 +1922,12 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
         else if (st.s !== 'ok') st.s = e.correction ? 'aide' : 'ko';
         st.d = new Date().toISOString().slice(0, 10);
         m[id] = st;
-        ecrire('rev:' + cle, m);
+        ecrire('rev:' + cleRev(cle), m);
       }
       focus = v.etat === 'juste' ? '[data-action="suivant"]' : '#rev-saisie';
     } else if (action === 'correction') {
       e.correction = true;
-      if (!m[id] || m[id].s !== 'ok') { m[id] = { s: 'aide', e: (m[id] && m[id].e) || 0, d: new Date().toISOString().slice(0, 10) }; ecrire('rev:' + cle, m); }
+      if (!m[id] || m[id].s !== 'ok') { m[id] = { s: 'aide', e: (m[id] && m[id].e) || 0, d: new Date().toISOString().slice(0, 10) }; ecrire('rev:' + cleRev(cle), m); }
     } else if (action === 'suivant' || action === 'precedent' || action === 'aller') {
       var k = action === 'aller' ? Number(bouton.getAttribute('data-k')) : e.i + (action === 'suivant' ? 1 : -1);
       if (k < 0 || k >= t.exercices.length) return;
@@ -1918,7 +1935,11 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
       focus = '#rev-saisie'; defiler = action === 'aller';
     } else if (action === 'reinitialiser') {
       if (!e.confirmer) e.confirmer = true;
-      else { effacer('rev:' + cle); delete revs[cle]; etatRev(cle, t); }
+      else {
+        if (aliasRev[cle]) { t.exercices.forEach(function (y) { delete m[idExo(y)]; }); ecrire('rev:' + cleRev(cle), m); }
+        else effacer('rev:' + cle);
+        delete revs[cle]; etatRev(cle, t);
+      }
     }
     rendre(true);
     if (defiler) { var ex = document.getElementById('rev-exo'); if (ex) ex.scrollIntoView({ block: 'start' }); }
@@ -2242,19 +2263,19 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     }
     return null;
   }
-  function blocPrerequis(ch) {
-    if (!ch.prerequis || !ch.prerequis.length) return '';
-    var liens = ch.prerequis.map(function (titre) {
-      var r = trouverThemeParTitre(titre);
-      if (!r) return '<span class="prereq absent">' + esc(titre) + ' · bientôt</span>';
-      var cle = r.c.dossier + '~' + r.ch.id + '~' + idTheme(r.t), b = bilanRev(cle, r.t), n = r.t.exercices.length;
+  function blocPrerequis(c, ch) {
+    var p = themesPrerequis(c, ch);
+    if (!p.length) return '';
+    var liens = p.map(function (x) {
+      if (!x.theme) return '<span class="prereq absent">' + esc(x.titre) + ' · bientôt</span>';
+      var t = x.theme, cle = c.dossier + '~' + ch.id + '~' + idTheme(t), b = bilanRev(cle, t), n = t.exercices.length;
       var etat = b.ok >= 0.8 * n ? 'ok' : (b.ok + b.ko ? 'encours' : '');
-      return '<a class="prereq" data-type="revision" href="#' + esc(cle) + '" data-vue="' + esc(cle) + '">' + esc(r.t.titre) +
+      return '<a class="prereq" data-type="revision" href="#' + esc(cle) + '" data-vue="' + esc(cle) + '">' + esc(t.titre) +
         '<span class="prereq-score ' + etat + '">' + b.ok + '/' + n + '</span></a>';
     }).join('');
     return '<section class="carte prerequis" data-type="revision" aria-labelledby="titre-prereq">' +
       '<h2 id="titre-prereq">À maîtriser avant de commencer</h2>' +
-      '<p>Ces notions servent tout au long du chapitre. S’entraîner dans les Révisions :</p>' +
+      '<p>Ces notions servent tout au long du chapitre. S’entraîner :</p>' +
       '<div class="prereq-liste">' + liens + '</div></section>';
   }
 
@@ -2262,7 +2283,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var cle0 = c.dossier + '~' + ch.id;
     var t = filAriane([['Accueil', ''], [c.nom, c.dossier], [ch.titre]]) +
       '<span class="surtitre">' + esc(c.nom) + ' · ' + nomChapitre(ch) + '</span><h1>' + esc(ch.titre) + '</h1>';
-    var html = blocPrerequis(ch);
+    var html = blocPrerequis(c, ch);
     if (ch.essentiel.trim()) {
       html += '<section class="carte essentiel" aria-labelledby="titre-ess"><div class="essentiel-haut">' +
         '<h2 id="titre-ess"><svg aria-hidden="true"><use href="#i-cible"/></svg>L’essentiel du chapitre</h2>' +
@@ -2356,7 +2377,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var parts = vue.split('~');
     var c = trouverClasse(parts[0]);
     var ch = c && parts[1] ? trouverChapitre(c, parts[1]) : null;
-    var th = ch && parts[2] ? trouverTheme(ch, parts[2]) : null;
+    var th = ch && parts[2] ? trouverTheme(c, ch, parts[2]) : null;
     var mf = ch && /^f(\d+)$/.exec(parts[2] || ''), pq = mf ? ch.paquets[Number(mf[1])] : null;
     if (pq && parts[3] && hachage(pq.titre) !== parts[3]) pq = ch.paquets.filter(function (x) { return hachage(x.titre) === parts[3]; })[0] || null;
 
