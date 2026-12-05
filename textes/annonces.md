@@ -1,3 +1,9 @@
+### 5 décembre 2026 @ Seconde
+**Travail à faire :**
+- Finir la feuille d'exercices n°1 du chapitre 3 (exercices 5 et 6).
+- Faire l'exercice 2 de la feuille d'exercices n°2.
+- Faire les exercices « À maîtriser avant de commencer » du chapitre 3 sur le site.
+
 ### 25 novembre 2026 @ code:test
 Pierre quitte ce site, c'est trop tard pour réviser les cours de seconde
 
