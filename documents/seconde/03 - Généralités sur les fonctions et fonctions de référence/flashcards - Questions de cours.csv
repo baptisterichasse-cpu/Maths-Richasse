@@ -1,5 +1,4 @@
 "question","reponse"
-"Que signifie « définir une fonction $f$ sur une partie $D_f$ de $\mathbb{R}$ » ?","C'est associer à chaque nombre réel $x \in D_f$ un unique nombre réel $y$. On note $f : x \mapsto y = f(x)$."
 "Si $y = f(x)$, comment appelle-t-on $y$ ? Et $x$ ?","$y = f(x)$ est l'image de $x$ par $f$ ; $x$ est un antécédent de $y$ par $f$."
 "Combien d'images un nombre $x \in D_f$ peut-il avoir ? Et combien d'antécédents un nombre peut-il avoir ?","Chaque $x \in D_f$ a une seule image. Un nombre peut avoir plusieurs antécédents, un seul, ou aucun."
 "Quelle est la différence entre $f$ et $f(x)$ ?","$f$ est une fonction ; $f(x)$ est un nombre : l'image de $x$ par $f$."
