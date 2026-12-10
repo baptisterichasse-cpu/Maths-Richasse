@@ -1,0 +1,7 @@
+"consigne","énoncé","réponse","vérification","correction"
+"Donner les cinq valeurs dans l’ordre, séparées par des points-virgules.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Calculer $f(-4)$, $f(-2)$, $f(0)$, $f(2)$ et $f(4)$.","0;-4;0;-4;0","liste"," "
+"Répondre par un nombre.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Combien d’antécédents le nombre $-4$ a-t-il ?","2","nombre"," "
+"Répondre par un nombre.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Combien d’antécédents le nombre $-3$ a-t-il ?","4","nombre"," "
+"Répondre par un nombre.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Combien d’antécédents le nombre $0$ a-t-il ?","3","nombre"," "
+"Répondre par un nombre.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Combien d’antécédents le nombre $-5$ a-t-il ?","0","nombre"," "
+"Choisir la bonne réponse.","$f(x) = x^2 - 4|x|$, définie sur $\mathbb{R}$. Pour quels nombres $k$ y a-t-il exactement quatre antécédents ? [[choix:A) $k < 0$|B) $-4 < k < 0$|C) $k > -4$]]","B","choix"," "

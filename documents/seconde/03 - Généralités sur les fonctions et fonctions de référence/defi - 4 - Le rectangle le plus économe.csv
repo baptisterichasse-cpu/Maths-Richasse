@@ -1,0 +1,5 @@
+"consigne","énoncé","réponse","vérification","correction"
+"Répondre par un nombre.","Pour $x > 0$, $x + \dfrac1x \geqslant 2$. Pour quelle valeur de $x$ a-t-on l’égalité $x + \dfrac1x = 2$ ?","1","nombre"," "
+"Répondre par un nombre.","Parmi tous les rectangles d’aire $1$ m², quel est le plus petit périmètre possible, en mètres ?","4","nombre"," "
+"Répondre par un nombre.","Parmi tous les rectangles d’aire $9$ m², quel est le plus petit périmètre possible, en mètres ?","12","nombre"," "
+"Répondre par un nombre.","Parmi tous les rectangles de périmètre $20$ m, quelle est la plus grande aire possible, en m² ?","25","nombre"," "

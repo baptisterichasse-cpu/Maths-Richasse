@@ -1,0 +1,5 @@
+"consigne","énoncé","réponse","vérification","correction"
+"Répondre par un nombre.","Combien de points à coordonnées entières la courbe d’équation $y = \dfrac{12}{x}$ contient-elle ?","12","nombre"," "
+"Répondre par un nombre.","On veut écrire $\dfrac{x+7}{x+1} = 1 + \dfrac{a}{x+1}$ pour tout $x \neq -1$. Quelle est la valeur de $a$ ?","6","nombre"," "
+"Donner toutes les valeurs, séparées par des points-virgules.","Pour quelles abscisses entières $x$ le point de la courbe $y = \dfrac{x+7}{x+1}$ a-t-il une ordonnée entière ?","-7;-4;-3;-2;0;1;2;5","ensemble"," "
+"Répondre par un nombre.","Combien de points à coordonnées entières la courbe d’équation $y = \dfrac{x+7}{x+1}$ contient-elle ?","8","nombre"," "

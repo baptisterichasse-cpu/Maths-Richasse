@@ -1,0 +1,5 @@
+"consigne","énoncé","réponse","vérification","correction"
+"Répondre par un nombre.","Une fonction $f$ définie sur $\mathbb{R}$ vérifie, pour tout réel $x$ : $f(x) + 2f(-x) = x^2$. Calculer $f(1)$. (Indication : écrire l’égalité pour $x = 1$ et pour $x = -1$.)","1/3","nombre"," "
+"Répondre par un nombre.","Une fonction $f$ définie sur $\mathbb{R}$ vérifie, pour tout réel $x$ : $f(x) + 2f(-x) = x^2$. Calculer $f(-1)$.","1/3","nombre"," "
+"Répondre par un nombre.","Une fonction $f$ définie sur $\mathbb{R}$ vérifie, pour tout réel $x$ : $f(x) + 2f(-x) = x^2$. Calculer $f(3)$.","3","nombre"," "
+"Donner $f(x)$ en fonction de $x$.","Une fonction $f$ définie sur $\mathbb{R}$ vérifie, pour tout réel $x$ : $f(x) + 2f(-x) = x^2$. Donner l’expression de $f(x)$.","x^2/3","egal"," "

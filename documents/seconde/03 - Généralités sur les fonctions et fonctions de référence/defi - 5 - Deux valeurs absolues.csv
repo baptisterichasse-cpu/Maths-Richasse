@@ -1,0 +1,6 @@
+"consigne","énoncé","réponse","vérification","correction"
+"Donner toutes les solutions, séparées par des points-virgules (répondre « aucune » s’il n’y en a pas).","Résoudre $|x - 1| + |x + 2|$ $= 5$.","-3;2","ensemble"," "
+"Donner toutes les solutions, séparées par des points-virgules (répondre « aucune » s’il n’y en a pas).","Résoudre $|x - 1| + |x + 2|$ $= 7$.","-4;3","ensemble"," "
+"Choisir la bonne réponse.","Solutions de $|x - 1| + |x + 2|$ $= 3$ ? [[choix:A) $\{-2\,;1\}$|B) $[-2\,;1]$|C) Aucune solution]]","B","choix"," "
+"Donner toutes les solutions, séparées par des points-virgules (répondre « aucune » s’il n’y en a pas).","Résoudre $|x - 1| + |x + 2|$ $= 2$.","aucune","ensemble"," "
+"Répondre par un nombre.","Quelle est la plus petite valeur possible de $|x - 1| + |x + 2|$ ?","3","nombre"," "

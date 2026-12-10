@@ -50,7 +50,7 @@ const TYPES = [
   ['exercices', /^(exercices?|exos?|td|feuilles?|devoirs?|dm)\b/],
   ['corriges', /^(corriges?|corrections?)\b/],
   ['diaporama', /^(diaporamas?|diapos?|presentations?)\b/],
-  ['loin', /^(pour aller plus loin|aller plus loin|approfondissements?)\b/],
+  ['loin', /^(pour aller plus loin|aller plus loin|plus loin|approfondissements?)\b/],
   ['defi', /^(defis?)\b/],
 ];
 const LIBELLES = { cours: 'Cours', methode: 'Fiche méthode', exercices: 'Exercices', corriges: 'Corrigé', diaporama: 'Diaporama', loin: 'Pour aller plus loin', defi: 'Défi', autres: 'Document' };
@@ -277,11 +277,13 @@ async function main() {
           continue;
         }
 
-        if ((info.ext === 'csv' || info.ext === 'txt') && (nf.startsWith('revision') || nf.startsWith('competence'))) {
+        // « plus loin - N - Titre.csv » et « defi - N - Titre.csv » : exercices interactifs, rangés à part (rubrique)
+        const rubrique = /^(pour aller plus loin|aller plus loin|plus loin)\b/.test(nf) ? 'loin' : /^defis?\b/.test(nf) ? 'defi' : '';
+        if ((info.ext === 'csv' || info.ext === 'txt') && (nf.startsWith('revision') || nf.startsWith('competence') || rubrique)) {
           const exercices = lireRevision(await readFile(source, 'utf8'), f);
           // « revision - 2 - Réduire une expression » : le numéro fixe l'ordre d'affichage
           const brut = titreApresTiret(info.base, 'Révisions'), num = brut.match(/^(\d+)\s*[-–.)]\s*(.+)$/);
-          if (exercices.length) { ch.revisions.push({ titre: num ? num[2].trim() : brut, ordre: num ? Number(num[1]) : 999, exercices, ajoute }); nbRevisions += exercices.length; }
+          if (exercices.length) { const th = { titre: num ? num[2].trim() : brut, ordre: num ? Number(num[1]) : 999, exercices, ajoute }; if (rubrique) th.rubrique = rubrique; ch.revisions.push(th); nbRevisions += exercices.length; }
           else console.warn(`Attention : aucun exercice lu dans « ${f} ».`);
           continue;
         }

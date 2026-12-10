@@ -333,6 +333,8 @@ a.doc:hover { border-color: var(--c); }
 .rev-apercu .lu { font-size: 13px; color: var(--encre-2); margin-right: 6px; }
 .rev-apercu .rev-erreur { font-size: 15px; color: var(--rouge-texte); }
 .verdict.presque strong { color: var(--t-met); }
+.rev-defi { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--t-defi-bg); color: var(--encre); font-size: .95em; }
+.groupe-note { margin: -4px 0 12px; color: var(--encre-2); font-size: .95em; }
 .rev-correction { padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--bord-fort); display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
 .rev-correction strong { font-family: var(--f-titre); }
 .rev-bas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
@@ -700,7 +702,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     ch.documents.forEach(function (d) { c[d.type] = (c[d.type] || 0) + 1; });
     if (ch.paquets.length) c.flashcards = ch.paquets.length;
     if (ch.qcms.length) c.qcm = ch.qcms.length;
-    if (ch.revisions.length) c.revision = ch.revisions.length;
+    ch.revisions.forEach(function (t) { var r = t.rubrique || 'revision'; c[r] = (c[r] || 0) + 1; });
     return c;
   }
   function puces(ch) {
@@ -729,7 +731,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
         ch.documents.forEach(function (d) { if (d.disponible) res.push({ type: d.type, titre: d.titre, ajoute: d.ajoute, lieu: lieu, cible: cible, lien: d.fichier }); });
         ch.paquets.forEach(function (p) { res.push({ type: 'flashcards', titre: p.titre, ajoute: p.ajoute, lieu: lieu, cible: cible }); });
         ch.qcms.forEach(function (q) { res.push({ type: 'qcm', titre: q.titre, ajoute: q.ajoute, lieu: lieu, cible: cible }); });
-        ch.revisions.forEach(function (t) { res.push({ type: 'revision', titre: t.titre, ajoute: t.ajoute, lieu: lieu, cible: cible + '~' + idTheme(t) }); });
+        ch.revisions.forEach(function (t) { res.push({ type: t.rubrique || 'revision', titre: t.titre, ajoute: t.ajoute, lieu: lieu, cible: cible + '~' + idTheme(t) }); });
       });
     });
     return res;
@@ -1774,7 +1776,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
   function carteTheme(c, ch, t) {
     var cle = c.dossier + '~' + ch.id + '~' + idTheme(t), b = bilanRev(cle, t), n = t.exercices.length;
     var action = b.ok === n ? 'Tout est réussi · revoir →' : (b.ok + b.ko ? 'Continuer →' : 'Commencer →');
-    return '<a class="carte theme" data-type="revision" href="#' + esc(cle) + '" data-vue="' + esc(cle) + '">' +
+    return '<a class="carte theme" data-type="' + (t.rubrique || 'revision') + '" href="#' + esc(cle) + '" data-vue="' + esc(cle) + '">' +
       '<h3>' + esc(t.titre) + badgeNouveau(t.ajoute) + '</h3>' + jaugeRev(b, n) +
       '<span class="theme-lien">' + action + '</span></a>';
   }
@@ -1849,7 +1851,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var x = t.exercices[e.i], s = m[idExo(x)], resolu = e.verdict && e.verdict.etat === 'juste';
 
     var tt = filAriane([['Accueil', ''], [c.nom, c.dossier], [ch.titre, cleChap], [t.titre]]) +
-      '<span class="surtitre">' + (t.prerequis ? 'À maîtriser avant de commencer' : ch.domaine ? 'Révisions' : 'Compétence') + ' · ' + pluriel(n, 'exercice') + '</span><h1>' + esc(t.titre) + '</h1>';
+      '<span class="surtitre">' + (t.prerequis ? 'À maîtriser avant de commencer' : ch.domaine ? 'Révisions' : t.rubrique === 'loin' ? 'Pour aller plus loin' : t.rubrique === 'defi' ? 'Défi' : 'Compétence') + ' · ' + pluriel(n, 'exercice') + '</span><h1>' + esc(t.titre) + '</h1>';
 
     var grille = t.exercices.map(function (y, k) {
       var st = m[idExo(y)], cls = st ? (st.s === 'ok' ? ' ok' : ' ko') : '';
@@ -1880,14 +1882,16 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
       var vd = VERDICTS[e.verdict.etat];
       exo += '<div class="verdict ' + vd[0] + '" role="status"><strong>' + vd[1] + '</strong>' + formules(e.verdict.message || '') + '</div>';
     }
-    if (e.correction || resolu) {
+    var sansCorrection = t.rubrique === 'defi';
+    if (sansCorrection && !resolu) exo += '<p class="rev-defi">Défi : pas de correction disponible. Chercher, essayer des exemples, faire un schéma… et recommencer !</p>';
+    if (!sansCorrection && (e.correction || resolu)) {
       var attendu = Algebre.apercu(x.reponse, x.type);
       exo += '<div class="rev-correction"><strong>Correction</strong>' +
         (x.correction ? '<div>' + formules(x.correction) + '</div>' : '') +
         (attendu.ok ? '<div>Réponse attendue : ' + formules('$' + attendu.latex + '$') + '</div>' : '') + '</div>';
     }
     exo += '<div class="rev-bas">' +
-      (!e.correction && !resolu ? '<button class="bouton discret" type="button" data-action="correction">Voir la correction</button>' : '') +
+      (!e.correction && !resolu && !sansCorrection ? '<button class="bouton discret" type="button" data-action="correction">Voir la correction</button>' : '<span></span>') +
       '<span class="rev-nav"><button class="bouton" type="button" data-action="precedent"' + (e.i === 0 ? ' disabled' : '') + '>← Précédent</button>' +
       '<button class="bouton' + (resolu ? ' plein' : '') + '" type="button" data-action="suivant"' + (e.i === n - 1 ? ' disabled' : '') + '>Suivant →</button></span></div>' +
       '</section>';
@@ -2310,10 +2314,13 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
           '<div class="themes">' + ch.paquets.map(function (p, k) { return lienPaquet(cle0 + '~f' + k + '~' + hachage(p.titre), p); }).join('') + '</div></section>';
         return;
       }
-      if (t === 'revision') {
-        if (!ch.revisions.length) return;
-        html += '<section class="groupe" data-type="revision"><h2 class="groupe-titre"><span class="pastille" aria-hidden="true"></span>' + (ch.domaine ? 'Révisions' : 'S’entraîner par compétence') + '</h2>' +
-          '<div class="themes">' + ch.revisions.map(function (th) { return carteTheme(c, ch, th); }).join('') + '</div></section>';
+      if (t === 'revision' || t === 'loin' || t === 'defi') {
+        var themes = ch.revisions.filter(function (th) { return (th.rubrique || 'revision') === t; }), docsT = t === 'revision' ? [] : (groupes[t] || []);
+        if (!themes.length && !docsT.length) return;
+        html += '<section class="groupe" data-type="' + t + '"><h2 class="groupe-titre"><span class="pastille" aria-hidden="true"></span>' + (t === 'revision' ? (ch.domaine ? 'Révisions' : 'S’entraîner par compétence') : typeDoc(t).label) + '</h2>' +
+          (t === 'defi' ? '<p class="groupe-note">Des problèmes difficiles, sans correction : chercher, essayer, persévérer.</p>' : t === 'loin' ? '<p class="groupe-note">Des exercices plus difficiles que ceux des feuilles, avec correction.</p>' : '') +
+          (themes.length ? '<div class="themes">' + themes.map(function (th) { return carteTheme(c, ch, th); }).join('') + '</div>' : '') +
+          (docsT.length ? '<div class="docs">' + docsT.map(carteDoc).join('') + '</div>' : '') + '</section>';
         return;
       }
       if (t === 'qcm') {
@@ -2353,7 +2360,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
           if (test('flashcards ' + p.titre + ' ' + lieu + ' ' + p.cartes.map(function (k) { return k.q + ' ' + k.r; }).join(' '))) res.push({ type: 'flashcards', titre: p.titre, lieu: lieu, cible: cible });
         });
         ch.revisions.forEach(function (x) {
-          if (test('revisions exercices ' + x.titre + ' ' + lieu)) res.push({ type: 'revision', titre: x.titre, lieu: lieu, cible: cible + '~' + idTheme(x) });
+          if (test('revisions exercices ' + x.titre + ' ' + lieu)) res.push({ type: x.rubrique || 'revision', titre: x.titre, lieu: lieu, cible: cible + '~' + idTheme(x) });
         });
         ch.qcms.forEach(function (x) {
           if (test('qcm quiz ' + x.titre + ' ' + lieu + ' ' + x.questions.map(function (k) { return k.q; }).join(' '))) res.push({ type: 'qcm', titre: x.titre, lieu: lieu, cible: cible });
