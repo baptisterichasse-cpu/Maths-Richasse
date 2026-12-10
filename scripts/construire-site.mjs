@@ -50,8 +50,10 @@ const TYPES = [
   ['exercices', /^(exercices?|exos?|td|feuilles?|devoirs?|dm)\b/],
   ['corriges', /^(corriges?|corrections?)\b/],
   ['diaporama', /^(diaporamas?|diapos?|presentations?)\b/],
+  ['loin', /^(pour aller plus loin|aller plus loin|approfondissements?)\b/],
+  ['defi', /^(defis?)\b/],
 ];
-const LIBELLES = { cours: 'Cours', methode: 'Fiche méthode', exercices: 'Exercices', corriges: 'Corrigé', diaporama: 'Diaporama', autres: 'Document' };
+const LIBELLES = { cours: 'Cours', methode: 'Fiche méthode', exercices: 'Exercices', corriges: 'Corrigé', diaporama: 'Diaporama', loin: 'Pour aller plus loin', defi: 'Défi', autres: 'Document' };
 
 function analyserNom(fichier) {
   const ext = path.extname(fichier).slice(1).toLowerCase();

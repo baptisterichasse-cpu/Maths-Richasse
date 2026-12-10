@@ -29,6 +29,8 @@
   --t-qcm: #a8215f; --t-qcm-bg: #fbe6f0;
   --t-aut: #565e70; --t-aut-bg: #eceef3;
   --t-rev: #4b6b0a; --t-rev-bg: #edf5da;
+  --t-loin: #8a3b12; --t-loin-bg: #fbeadf;
+  --t-defi: #1d1d1f; --t-defi-bg: #f1e7c4;
   --f-titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-texte: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -44,6 +46,7 @@
     --t-cor: #62d2a8; --t-cor-bg: #12352a; --t-dia: #bc9eff; --t-dia-bg: #2a2147; --t-fla: #62c9e3; --t-fla-bg: #12313b;
     --t-qcm: #f28dbd; --t-qcm-bg: #3a1a2c; --t-aut: #a3a9b8; --t-aut-bg: #262a34;
     --t-rev: #b3d96b; --t-rev-bg: #232d10;
+    --t-loin: #f0a27a; --t-loin-bg: #3a2216; --t-defi: #f3d36b; --t-defi-bg: #352c10;
     color-scheme: dark;
   }
 }
@@ -56,6 +59,7 @@
   --t-cor: #62d2a8; --t-cor-bg: #12352a; --t-dia: #bc9eff; --t-dia-bg: #2a2147; --t-fla: #62c9e3; --t-fla-bg: #12313b;
   --t-qcm: #f28dbd; --t-qcm-bg: #3a1a2c; --t-aut: #a3a9b8; --t-aut-bg: #262a34;
     --t-rev: #b3d96b; --t-rev-bg: #232d10;
+    --t-loin: #f0a27a; --t-loin-bg: #3a2216; --t-defi: #f3d36b; --t-defi-bg: #352c10;
   color-scheme: dark;
 }
 
@@ -135,6 +139,8 @@ main.chevauche { margin-top: -72px; }
 [data-type="qcm"] { --c: var(--t-qcm); --cb: var(--t-qcm-bg); }
 [data-type="autres"] { --c: var(--t-aut); --cb: var(--t-aut-bg); }
 [data-type="revision"] { --c: var(--t-rev); --cb: var(--t-rev-bg); }
+[data-type="loin"] { --c: var(--t-loin); --cb: var(--t-loin-bg); }
+[data-type="defi"] { --c: var(--t-defi); --cb: var(--t-defi-bg); }
 [data-type="chapitre"] { --c: var(--rouge-texte); --cb: var(--rouge-doux); }
 .bouton { font: 700 15px var(--f-texte); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; min-height: 42px; border-radius: 999px; border: 1px solid var(--bord-fort); background: var(--carte); color: var(--encre); cursor: pointer; text-decoration: none; }
 .bouton:hover { border-color: var(--rouge); color: var(--rouge-texte); }
@@ -499,6 +505,8 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     revision:   { label: 'Révisions',        court: 'Révisions' },
     corriges:   { label: 'Corrigés',         court: 'Corrigés' },
     diaporama:  { label: 'Diaporamas',       court: 'Diapos' },
+    loin:       { label: 'Pour aller plus loin', court: 'Plus loin' },
+    defi:       { label: 'Défis',            court: 'Défis' },
     flashcards: { label: 'Flashcards',       court: 'Flashcards' },
     qcm:        { label: 'QCM',              court: 'QCM' },
     autres:     { label: 'Autres documents', court: 'Autres' }
