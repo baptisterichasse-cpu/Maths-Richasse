@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm,top=1.8cm,bottom=1.6cm,headsep=0.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Seconde}
+\rhead{Chapitre 3 : Généralités sur les fonctions}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\newcommand{\R}{\mathbb{R}}
+\titleformat{\paragraph}{\normalfont\bfseries}{}{0em}{}
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.3em}
+\newcommand{\exo}[1]{\paragraph{Exercice #1}}
+\newcommand{\rep}[1]{\textbf{#1}}
+\setlist{itemsep=0.35em, topsep=0.2em, leftmargin=1.8em}
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corrigé de la feuille d'exercices n°1 -- Images, antécédents, ensemble de définition}
+\end{center}
+
+\exo{1}
+$f(x) = x^2 - 3x + 2$.
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item On remplace $x$ par sa valeur, entre parenthèses.
+  \begin{itemize}
+    \item $f(0) = 0^2 - 3 \times 0 + 2 = \mathbf{2}$
+    \item $f(-1) = (-1)^2 - 3 \times (-1) + 2 = 1 + 3 + 2 = \mathbf{6}$
+    \item $f(3) = 3^2 - 3 \times 3 + 2 = 9 - 9 + 2 = \mathbf{2}$
+    \item $f(-2) = (-2)^2 - 3 \times (-2) + 2 = 4 + 6 + 2 = \mathbf{12}$
+    \item $f\left(\dfrac12\right) = \left(\dfrac12\right)^2 - 3 \times \dfrac12 + 2 = \dfrac14 - \dfrac64 + \dfrac84 = \mathbf{\dfrac34}$
+  \end{itemize}
+  \item $f(0) = 2$ et $f(3) = 2$. \rep{$0$ et $3$ sont deux antécédents de $2$ par $f$.}
+\end{enumerate}
+
+\exo{2}
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item On choisit $x$ ; on obtient $x + 3$, puis $(x+3)^2$, puis $(x+3)^2 - 4$. \rep{$f(x) = (x+3)^2 - 4$.}
+
+  $f(2) = (2+3)^2 - 4 = 25 - 4 = \mathbf{21}$ \qquad et \qquad $f(0) = (0+3)^2 - 4 = 9 - 4 = \mathbf{5}$.
+  \item $f(-1) = (-1+3)^2 - 4 = 2^2 - 4 = 0$ \qquad et \qquad $f(-5) = (-5+3)^2 - 4 = (-2)^2 - 4 = 0$.
+
+  \rep{$-1$ et $-5$ sont bien des antécédents de $0$ par $f$.}
+  \item Pour tout réel $x$ : $f(x) = (x+3)^2 - 4 = x^2 + 6x + 9 - 4 = \mathbf{x^2 + 6x + 5}$.
+\end{enumerate}
+
+\exo{3}
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item \rep{$g(1) = -4$.} Dans le tableau, $-3$ a pour antécédents \rep{$0$ et $2$} ; $0$ a pour antécédents \rep{$-1$ et $3$}.
+  \item \rep{Non.} Le tableau ne donne $g(x)$ que pour six valeurs de $x$. Le nombre $2$ n'apparaît pas dans la deuxième ligne, mais il peut avoir un antécédent parmi les autres réels (par exemple entre $-2$ et $-1$).
+  \item $g(-2) = (-2)^2 - 2 \times (-2) - 3 = 4 + 4 - 3 = 5$ : c'est bien la valeur du tableau.
+
+  $g(4) = 4^2 - 2 \times 4 - 3 = 16 - 8 - 3 = \mathbf{5}$ \qquad et \qquad $g(-3) = (-3)^2 - 2 \times (-3) - 3 = 9 + 6 - 3 = \mathbf{12}$.
+\end{enumerate}
+
+\exo{4}
+\begin{itemize}
+  \item[a)] $f(x) = 3x - 7$ se calcule pour tout réel $x$ : \rep{$D_f = \R$.}
+  \item[b)] Le dénominateur doit être non nul : $x + 4 \neq 0$, soit $x \neq -4$.
+  \rep{$D_g = \R \setminus \{-4\} = ]-\infty ; -4[ \cup ]-4 ; +\infty[$.}
+  \item[c)] Le nombre sous la racine doit être positif ou nul : $x - 1 \geq 0$, soit $x \geq 1$. \rep{$D_h = [1 ; +\infty[$.}
+  \item[d)] $6 - 2x \geq 0 \iff 6 \geq 2x \iff x \leq 3$. \rep{$D_k = ]-\infty ; 3]$.}
+  \item[e)] $3x - 6 \neq 0 \iff 3x \neq 6 \iff x \neq 2$.
+  \rep{$D_m = \R \setminus \{2\} = ]-\infty ; 2[ \cup ]2 ; +\infty[$.}
+\end{itemize}
+
+\exo{5}
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item On note $L$ la longueur. Le périmètre vaut $2x + 2L = 20$, donc $x + L = 10$ : \rep{$L = 10 - x$.}
+
+  Une largeur et une longueur sont strictement positives : $x > 0$ et $10 - x > 0$, soit $x < 10$. \rep{$x \in ]0 ; 10[$.}
+  \item L'aire vaut largeur $\times$ longueur : $\mathcal{A}(x) = x(10 - x)$.
+
+  $\mathcal{A}(3) = 3 \times 7 = \mathbf{21}$ \qquad et \qquad $\mathcal{A}(5) = 5 \times 5 = \mathbf{25}$.
+  \item $\mathcal{A}(7) = 7 \times (10 - 7) = 7 \times 3 = 21$ : \rep{$7$ est un antécédent de $21$ par $\mathcal{A}$.}
+
+  Un champ de $7$ m sur $3$ m a une aire de $21$ m$^2$ : c'est le même champ que pour $x = 3$, les deux côtés sont simplement échangés.
+\end{enumerate}
+
+\exo{6 \quad $\bigstar$}
+$f(x) = \dfrac{\sqrt{x+5}}{x-2}$.
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item Deux conditions : $x + 5 \geq 0$, soit $x \geq -5$ (racine carrée) ; et $x - 2 \neq 0$, soit $x \neq 2$ (dénominateur).
+
+  \rep{$D_f = [-5 ; 2[ \cup ]2 ; +\infty[$.} Le nombre $2$ n'appartient pas à $D_f$ : \rep{$2$ n'a pas d'image par $f$} (on diviserait par $0$).
+  \item $f(-1) = \dfrac{\sqrt{-1+5}}{-1-2} = \dfrac{\sqrt4}{-3} = \mathbf{-\dfrac23}$
+  \qquad et \qquad
+  $f(4) = \dfrac{\sqrt{4+5}}{4-2} = \dfrac{\sqrt9}{2} = \mathbf{\dfrac32}$.
+  \item Un quotient est nul quand son numérateur est nul : $\sqrt{x+5} = 0$, soit $x + 5 = 0$, donc $x = -5$.
+
+  Vérification : $-5 \in D_f$ et $f(-5) = \dfrac{\sqrt0}{-7} = 0$. \rep{L'image de $-5$ par $f$ est $0$.}
+\end{enumerate}
+
+\end{document}

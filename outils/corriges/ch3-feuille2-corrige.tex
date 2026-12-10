@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm,top=1.8cm,bottom=1.6cm,headsep=0.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Seconde}
+\rhead{Chapitre 3 : Généralités sur les fonctions}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\newcommand{\R}{\mathbb{R}}
+\titleformat{\paragraph}{\normalfont\bfseries}{}{0em}{}
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.3em}
+\newcommand{\exo}[1]{\paragraph{Exercice #1}}
+\newcommand{\rep}[1]{\textbf{#1}}
+\setlist{itemsep=0.35em, topsep=0.2em, leftmargin=1.8em}
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corrigé de la feuille d'exercices n°2 -- Courbe représentative et résolution graphique}
+\end{center}
+
+\exo{1}
+$f(x) = x^2 - 4x + 1$.
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item Pour chaque point $M(a ; b)$, on calcule $f(a)$ et on compare à $b$.
+  \begin{itemize}
+    \item $f(2) = 2^2 - 4 \times 2 + 1 = 4 - 8 + 1 = -3$ : \rep{$A(2 ; -3) \in \mathcal{C}_f$.}
+    \item $f(-1) = (-1)^2 - 4 \times (-1) + 1 = 1 + 4 + 1 = 6 \neq 5$ : \rep{$B(-1 ; 5) \notin \mathcal{C}_f$.}
+    \item $f(0) = 0 - 0 + 1 = 1$ : \rep{$C(0 ; 1) \in \mathcal{C}_f$.}
+    \item $f\left(\dfrac12\right) = \dfrac14 - 2 + 1 = \dfrac14 - \dfrac44 = -\dfrac34$ : \rep{$D\left(\dfrac12 ; -\dfrac34\right) \in \mathcal{C}_f$.}
+  \end{itemize}
+  \item $E$ est sur $\mathcal{C}_f$, donc son ordonnée est $f(5) = 25 - 20 + 1 = 6$. \rep{$E(5 ; 6)$.}
+  \item Un point de $\mathcal{C}_f$ d'abscisse $x$ a pour ordonnée $f(x)$. Il a pour ordonnée $1$ lorsque
+  \[ x^2 - 4x + 1 = 1 \iff x^2 - 4x = 0 \iff x(x - 4) = 0. \]
+  Un produit est nul si l'un de ses facteurs est nul : $x = 0$ ou $x - 4 = 0$, soit $x = 0$ ou $x = 4$.
+
+  \rep{Les points de $\mathcal{C}_f$ d'ordonnée $1$ sont $(0 ; 1)$ et $(4 ; 1)$.}
+\end{enumerate}
+
+\exo{2}
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item La courbe s'étend de l'abscisse $-4$ à l'abscisse $5$, extrémités comprises (points pleins). \rep{$D_g = [-4 ; 5]$.}
+  \item On lit l'ordonnée du point de la courbe d'abscisse donnée :
+  \rep{$g(0) = 0$ ; $g(-2) = 2$ ; $g(2) = -2$ ; $g(-4) = -3$.}
+  \item On lit les abscisses des points de la courbe d'ordonnée donnée :
+  \begin{itemize}
+    \item $2$ a deux antécédents : \rep{$-2$ et $5$} ;
+    \item $0$ a trois antécédents : \rep{$-3$, $0$ et $4$} ;
+    \item $-3$ a un seul antécédent : \rep{$-4$}.
+  \end{itemize}
+\end{enumerate}
+
+\exo{3}
+\begin{itemize}
+  \item[a)] Points de la courbe sur l'axe des abscisses : \rep{$S = \{-3 ; 0 ; 4\}$.}
+  \item[b)] Points d'intersection avec la droite $y = 2$ : \rep{$S = \{-2 ; 5\}$.}
+  \item[c)] Points strictement au-dessus de l'axe des abscisses : \rep{$S = ]-3 ; 0[ \cup ]4 ; 5]$.}
+  \item[d)] Points sur ou en dessous de l'axe des abscisses : \rep{$S = [-4 ; -3] \cup [0 ; 4]$.}
+  \item[e)] Points strictement en dessous de la droite $y = 2$ : tous, sauf ceux d'abscisses $-2$ et $5$ qui sont sur la droite. \rep{$S = [-4 ; -2[ \cup ]-2 ; 5[$.}
+\end{itemize}
+
+\exo{4}
+$f(x) = x^2 - 2x - 3$ sur $[-2 ; 4]$.
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item \rep{$f(0) = -3$ et $f(-1) = 0$.}
+  \item \begin{itemize}
+    \item $f(x) = -3$ : \rep{$S = \{0 ; 2\}$.}
+    \item $f(x) = 0$ : \rep{$S = \{-1 ; 3\}$.}
+    \item $f(x) < 0$ (courbe strictement sous l'axe des abscisses) : \rep{$S = ]-1 ; 3[$.}
+    \item $f(x) \geq 5$ : la courbe n'atteint l'ordonnée $5$ qu'à ses deux extrémités, et ne la dépasse jamais sur $[-2 ; 4]$. \rep{$S = \{-2 ; 4\}$.}
+  \end{itemize}
+  \item $f(x) = -3 \iff x^2 - 2x - 3 = -3 \iff x^2 - 2x = 0 \iff x(x - 2) = 0$.
+
+  Donc $x = 0$ ou $x - 2 = 0$, soit $x = 0$ ou $x = 2$ : on retrouve \rep{$S = \{0 ; 2\}$.}
+\end{enumerate}
+
+\exo{5 \quad $\bigstar$}
+\begin{enumerate}[label=\rep{\arabic*.}]
+  \item \rep{Les points d'intersection sont $(-1 ; 0)$ et $(4 ; 5)$.}
+  \item Les solutions de $f(x) = x + 1$ sont les abscisses de ces points : \rep{$S = \{-1 ; 4\}$.}
+
+  $f(x) < x + 1$ : abscisses des points de $\mathcal{C}_f$ strictement en dessous de $d$. \rep{$S = ]-1 ; 4[$.}
+  \item $f(-1) = 1 + 2 - 3 = 0$ et $-1 + 1 = 0$ : l'égalité est vraie.
+
+  $f(4) = 16 - 8 - 3 = 5$ et $4 + 1 = 5$ : l'égalité est vraie.
+
+  \rep{$-1$ et $4$ sont bien solutions de $f(x) = x + 1$.}
+\end{enumerate}
+
+\end{document}
