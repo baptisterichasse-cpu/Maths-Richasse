@@ -10,3 +10,4 @@
 - Vérifier si un point appartient à la courbe d'une fonction.
 - Résoudre graphiquement une équation $f(x) = k$ ou une inéquation $f(x) < k$.
 - Résoudre une équation du type $x^2 = k$, $\sqrt{x} = k$ ou $\dfrac{1}{x} = k$.
+- Résoudre une inéquation du type $x^2 < a$, $\sqrt{x} > a$, $\dfrac{1}{x} \geqslant a$… à l'aide des représentations graphiques des fonctions de référence.
