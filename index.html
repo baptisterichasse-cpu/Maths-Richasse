@@ -512,6 +512,8 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     autres:     { label: 'Autres documents', court: 'Autres' }
   };
   var ORDRE = Object.keys(TYPES);
+  // Un type de document inconnu (ajouté plus tard) ne doit jamais bloquer le site : il est traité comme « Autres documents »
+  function typeDoc(t) { return TYPES[t] || TYPES.autres; }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   var JOURS_NOUVEAU = 7;
@@ -704,7 +706,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
   function puces(ch) {
     var c = compter(ch);
     return ORDRE.filter(function (t) { return c[t]; }).map(function (t) {
-      return '<span class="puce" data-type="' + t + '">' + c[t] + ' ' + TYPES[t].court + '</span>';
+      return '<span class="puce" data-type="' + t + '">' + c[t] + ' ' + typeDoc(t).court + '</span>';
     }).join('');
   }
   function filAriane(liens) {
@@ -760,7 +762,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var blocNouveautes = recents.length
       ? '<section class="carte bloc" aria-labelledby="titre-nouv"><h2 id="titre-nouv">Derniers ajouts</h2><ul class="nouveautes">' + recents.map(function (x) {
           return '<li><a class="nouveaute" ' + lienRessource(x) + '>' +
-            '<span class="puce" data-type="' + x.type + '">' + TYPES[x.type].court + '</span>' +
+            '<span class="puce" data-type="' + x.type + '">' + typeDoc(x.type).court + '</span>' +
             '<span class="nouveaute-titre">' + esc(x.titre) + badgeNouveau(x.ajoute) + '</span>' +
             '<span class="nouveaute-lieu">' + esc(x.lieu) + ' · ' + esc(dateCourte(x.ajoute)) + '</span></a></li>';
         }).join('') + '</ul></section>'
@@ -2321,7 +2323,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
         return;
       }
       if (!groupes[t]) return;
-      html += '<section class="groupe" data-type="' + t + '"><h2 class="groupe-titre"><span class="pastille" aria-hidden="true"></span>' + TYPES[t].label + '</h2>' +
+      html += '<section class="groupe" data-type="' + t + '"><h2 class="groupe-titre"><span class="pastille" aria-hidden="true"></span>' + typeDoc(t).label + '</h2>' +
         '<div class="docs">' + groupes[t].map(carteDoc).join('') + '</div></section>';
     });
     if (!ch.documents.length && !ch.paquets.length && !ch.qcms.length && !ch.revisions.length) html += '<p class="carte vide">Les documents de ce chapitre arrivent bientôt.</p>';
@@ -2345,7 +2347,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
         var lieu = c.nom + ' · ' + ch.titre, cible = c.dossier + '~' + ch.id;
         if (test('chapitre ' + ch.titre + ' ' + c.nom + ' ' + ch.essentiel)) res.push({ type: 'chapitre', titre: ch.titre, lieu: c.nom + ' · ' + nomChapitre(ch), cible: cible });
         ch.documents.forEach(function (d) {
-          if (d.disponible && test(TYPES[d.type].label + ' ' + d.titre + ' ' + lieu)) res.push({ type: d.type, titre: d.titre, lieu: lieu, cible: cible, lien: d.fichier });
+          if (d.disponible && test(typeDoc(d.type).label + ' ' + d.titre + ' ' + lieu)) res.push({ type: d.type, titre: d.titre, lieu: lieu, cible: cible, lien: d.fichier });
         });
         ch.paquets.forEach(function (p) {
           if (test('flashcards ' + p.titre + ' ' + lieu + ' ' + p.cartes.map(function (k) { return k.q + ' ' + k.r; }).join(' '))) res.push({ type: 'flashcards', titre: p.titre, lieu: lieu, cible: cible });
@@ -2371,7 +2373,7 @@ mark { background: var(--rouge-doux); color: var(--rouge-texte); border-radius: 
     var corps = '<h2 class="titre-section">Résultats <small>' + pluriel(res.length, 'résultat') + '</small></h2>';
     if (!res.length) corps += '<p class="carte vide">Rien trouvé. Essayez un autre mot, par exemple « fonction » ou « méthode ».</p>';
     else corps += '<div class="resultats">' + res.slice(0, 60).map(function (r) {
-      var label = r.type === 'chapitre' ? 'Chapitre' : TYPES[r.type].court;
+      var label = r.type === 'chapitre' ? 'Chapitre' : typeDoc(r.type).court;
       return '<a class="carte resultat" ' + lienRessource(r) + '><span class="puce" data-type="' + r.type + '">' + label + '</span><span class="resultat-titre">' + surligner(r.titre) + '</span><span class="resultat-lieu">' + esc(r.lieu) + '</span></a>';
     }).join('') + '</div>';
     return { tete: tt, corps: corps };
